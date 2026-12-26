@@ -4,7 +4,7 @@
 
 Короткая аркада на Godot 4.6, созданная для **Brackeys Game Jam 2025.2**.
 
-![Gameplay GIF](assets/gameplay.gif)
+![Gameplay GIF](Recording 2026-12-26 082358.gif)
 
 
 
