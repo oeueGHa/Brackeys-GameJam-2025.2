@@ -13,7 +13,6 @@
 | Движение | W, A, S, D / стрелки |
 | Focus (точность) | X или L |
 | Boost (скорость) | Z или K |
-| Ускорение времени | `ui_accept` |
 
 ### Особенности
 
@@ -62,7 +61,6 @@ Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 | Move | W, A, S, D / Arrows |
 | Focus | X or L |
 | Boost | Z or K |
-| Speed up time (hold) | `ui_accept` |
 
 ### Features
 
