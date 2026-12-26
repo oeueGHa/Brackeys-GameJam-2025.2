@@ -1,0 +1,233 @@
+[gd_scene load_steps=12 format=3 uid="uid://b3hkw1px0rn3"]
+
+[ext_resource type="Script" uid="uid://wj43xsty3p4p" path="res://scripts/enemies_staff/enemy_script.gd" id="1_3u6fw"]
+[ext_resource type="Texture2D" uid="uid://bq368bqq3hohp" path="res://assets/enemies/Feeder.png" id="2_7fqp7"]
+[ext_resource type="PackedScene" uid="uid://b2erogpfyvimj" path="res://scenes/enemies/guns/simple_laser.tscn" id="2_8yseg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0ycu"]
+atlas = ExtResource("2_7fqp7")
+region = Rect2(0, 0, 265, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xs6e"]
+atlas = ExtResource("2_7fqp7")
+region = Rect2(275, 0, 265, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nosfc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k0ycu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xs6e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yseg"]
+size = Vector2(96, 96)
+
+[sub_resource type="Animation" id="Animation_3xs6e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Lasers/simple_laser/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lasers/simple_laser2/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.35619]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7fqp7"]
+resource_name = "cum_on"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lasers:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 1.15, 1.2, 1.3, 1.35, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.501961), Color(1, 1, 1, 0), Color(1, 1, 1, 0.752941), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Lasers/simple_laser/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Lasers/simple_laser2/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k0ycu"]
+resource_name = "rotation"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-3.83972, 2.35619, -3.83972]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k0ycu"]
+_data = {
+&"RESET": SubResource("Animation_3xs6e"),
+&"fade_on": SubResource("Animation_7fqp7"),
+&"rotation": SubResource("Animation_k0ycu")
+}
+
+[node name="Feeder" type="Area2D"]
+z_index = 5
+rotation = 2.35619
+collision_layer = 0
+collision_mask = 20
+script = ExtResource("1_3u6fw")
+type = 2
+hit_points = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 6
+texture_filter = 2
+position = Vector2(-32.5269, -2.82857)
+rotation = 1.58436
+sprite_frames = SubResource("SpriteFrames_nosfc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8yseg")
+
+[node name="Guns" type="Node2D" parent="."]
+
+[node name="1st" type="Node2D" parent="Guns"]
+position = Vector2(0, -103)
+
+[node name="2nd" type="Node2D" parent="Guns"]
+position = Vector2(0, 103)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_k0ycu")
+}
+
+[node name="Lasers" type="Node2D" parent="."]
+
+[node name="simple_laser" parent="Lasers" instance=ExtResource("2_8yseg")]
+position = Vector2(-5.01823, -106.032)
+
+[node name="CollisionShape2D" parent="Lasers/simple_laser" index="1"]
+disabled = true
+
+[node name="simple_laser2" parent="Lasers" instance=ExtResource("2_8yseg")]
+position = Vector2(3.36287, 103.338)
+rotation = -3.14159
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Lasers/simple_laser" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Lasers/simple_laser2" to="." method="_on_body_entered"]
+
+[editable path="Lasers/simple_laser"]
+[editable path="Lasers/simple_laser2"]

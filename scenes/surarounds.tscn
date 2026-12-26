@@ -1,0 +1,108 @@
+[gd_scene load_steps=13 format=3 uid="uid://ckxe3exoy2k83"]
+
+[ext_resource type="Texture2D" uid="uid://de8kp6hvukacp" path="res://assets/environment/Ebanui Slychai.png" id="1_w4smd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kl7qb"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(0, 0, 540, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1qgv"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(540, 0, 540, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3bt2w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kl7qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1qgv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjoxi"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(0, 810, 540, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uakf3"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(0, 540, 540, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1mtw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjoxi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uakf3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlho8"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(540, 822, 540, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm7uj"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(540, 548, 540, 258)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hurmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlho8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm7uj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hukty"]
+atlas = ExtResource("1_w4smd")
+region = Rect2(0, 274, 540, 258)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xc7d7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hukty")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Surarounds" type="Node2D"]
+z_index = 99
+
+[node name="Surrounding1" type="AnimatedSprite2D" parent="."]
+position = Vector2(23, 413)
+rotation = 2.77472
+sprite_frames = SubResource("SpriteFrames_3bt2w")
+
+[node name="Surrounding2" type="AnimatedSprite2D" parent="."]
+position = Vector2(-431, -197)
+rotation = 4.69691
+sprite_frames = SubResource("SpriteFrames_y1mtw")
+frame_progress = 0.33923
+
+[node name="Surrounding3" type="AnimatedSprite2D" parent="."]
+position = Vector2(428, -81)
+rotation = -1.5764
+sprite_frames = SubResource("SpriteFrames_hurmb")
+
+[node name="Surrounding4" type="AnimatedSprite2D" parent="."]
+position = Vector2(-4, -424)
+rotation = -3.14504
+sprite_frames = SubResource("SpriteFrames_xc7d7")

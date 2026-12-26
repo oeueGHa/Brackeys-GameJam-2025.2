@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ca0i4muih2nff"]
+
+[ext_resource type="Texture2D" uid="uid://c28o1645raklv" path="res://assets/environment/HP_icon.png" id="1_d852a"]
+
+[node name="Sprite2D" type="Sprite2D"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_d852a")

@@ -1,0 +1,139 @@
+[gd_scene load_steps=15 format=3 uid="uid://qsxwv18bmgik"]
+
+[ext_resource type="Script" uid="uid://cowxjnjj1h7b7" path="res://scripts/player/edok_controller.gd" id="1_vxqdf"]
+[ext_resource type="Texture2D" uid="uid://2knrc8ign5qp" path="res://assets/player/igrok_hitbox_ver2.png" id="2_5nh56"]
+[ext_resource type="Texture2D" uid="uid://bhcem8cpq8l61" path="res://assets/player/Dude_sprite.png" id="3_3y8lh"]
+[ext_resource type="PackedScene" uid="uid://bwnyrh4s47rov" path="res://scenes/crumbs.tscn" id="4_qybrv"]
+[ext_resource type="AudioStream" uid="uid://blvmib5yuuh0a" path="res://assets/sounds/hrumhrum.wav" id="5_exgvy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gjbh6"]
+radius = 7.0
+
+[sub_resource type="Animation" id="Animation_exgvy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5nh56"]
+resource_name = "invincibility "
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.366667, 0.766667, 1.13333, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 0, 0.0313726, 1), Color(1, 1, 1, 1), Color(1, 0, 0.0313726, 1), Color(1, 1, 1, 1), Color(1, 0, 0.0313726, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.313726), Color(1, 1, 1, 1), Color(1, 1, 1, 0.313726), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3y8lh"]
+_data = {
+&"RESET": SubResource("Animation_exgvy"),
+&"invincibility": SubResource("Animation_5nh56")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qybrv"]
+atlas = ExtResource("3_3y8lh")
+region = Rect2(0, 0, 244, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exgvy"]
+atlas = ExtResource("3_3y8lh")
+region = Rect2(278, 0, 244, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cjw6"]
+atlas = ExtResource("3_3y8lh")
+region = Rect2(556, 0, 244, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya0o0"]
+atlas = ExtResource("3_3y8lh")
+region = Rect2(834, 0, 244, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6defh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qybrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exgvy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cjw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya0o0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Edok_controller" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_vxqdf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_gjbh6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0.0313726, 1)
+z_index = 8
+scale = Vector2(0.021, 0.021)
+texture = ExtResource("2_5nh56")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3y8lh")
+}
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 6
+texture_filter = 2
+position = Vector2(3, -1)
+rotation = -3.14159
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_6defh")
+
+[node name="Crumbs" parent="." instance=ExtResource("4_qybrv")]
+position = Vector2(-34, 28)
+rotation = 0.251158
+scale = Vector2(-0.758999, -0.759)
+emitting = false
+
+[node name="Crumbs2" parent="." instance=ExtResource("4_qybrv")]
+position = Vector2(29, 29)
+rotation = 2.80178
+scale = Vector2(-0.758999, -0.759)
+emitting = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_exgvy")
+volume_db = -5.0
+bus = &"SFX"

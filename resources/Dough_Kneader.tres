@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=3 format=3 uid="uid://cew6bq235cdyt"]
+
+[ext_resource type="Script" uid="uid://dmf4ve0qt5b57" path="res://scripts/enemies_staff/Enemy.gd" id="1_mpvft"]
+[ext_resource type="PackedScene" uid="uid://bd08rc6esoq21" path="res://scenes/enemies/dough_kneader.tscn" id="1_s5l8i"]
+
+[resource]
+script = ExtResource("1_mpvft")
+enemy_type = 3
+enemy_scene = ExtResource("1_s5l8i")
+metadata/_custom_type_script = "uid://dmf4ve0qt5b57"

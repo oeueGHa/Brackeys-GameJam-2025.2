@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2erogpfyvimj"]
+
+[ext_resource type="Texture2D" uid="uid://ckfm6oi5lrvg" path="res://assets/enemies/laser.png" id="1_mwimj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rt2rm"]
+radius = 15.0
+height = 666.0
+
+[sub_resource type="Animation" id="Animation_mwimj"]
+resource_name = "blinking"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.25, 0.35, 0.5, 0.65, 0.8, 0.95, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.501961), Color(1, 1, 1, 1), Color(1, 1, 1, 0.501961), Color(1, 1, 1, 1), Color(1, 1, 1, 0.501961), Color(1, 1, 1, 1), Color(1, 1, 1, 0.501961), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rwmt6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rwmt6"]
+_data = {
+&"RESET": SubResource("Animation_rwmt6"),
+&"blinking": SubResource("Animation_mwimj")
+}
+
+[node name="simple_laser" type="Area2D"]
+collision_layer = 0
+collision_mask = 16
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+position = Vector2(0, -348)
+rotation = -0.00306908
+scale = Vector2(0.55988, 1)
+skew = -0.0174533
+texture = ExtResource("1_mwimj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -300)
+shape = SubResource("CapsuleShape2D_rt2rm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rwmt6")
+}
+autoplay = "blinking"

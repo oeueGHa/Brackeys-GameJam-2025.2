@@ -1,0 +1,124 @@
+[gd_scene load_steps=10 format=3 uid="uid://2qsd0ad1nxb2"]
+
+[ext_resource type="Script" uid="uid://wj43xsty3p4p" path="res://scripts/enemies_staff/enemy_script.gd" id="1_a7uqp"]
+[ext_resource type="Texture2D" uid="uid://ba2ijj61vckdj" path="res://assets/enemies/flavor_enhancer.png" id="2_sk278"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqtq4"]
+atlas = ExtResource("2_sk278")
+region = Rect2(0, 0, 270, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07dvt"]
+atlas = ExtResource("2_sk278")
+region = Rect2(270, 0, 270, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wgjhj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqtq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07dvt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7uqp"]
+size = Vector2(64, 64)
+
+[sub_resource type="Animation" id="Animation_sk278"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a7uqp"]
+resource_name = "fade_on"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sk278"]
+_data = {
+&"RESET": SubResource("Animation_sk278"),
+&"fade_on": SubResource("Animation_a7uqp")
+}
+
+[node name="flavor enhancer" type="Area2D"]
+z_index = 5
+collision_layer = 0
+collision_mask = 20
+script = ExtResource("1_a7uqp")
+hit_points = 1
+destination = 10.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 2
+position = Vector2(-7.25, -28)
+rotation = -1.5708
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_wgjhj")
+frame_progress = 0.480232
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-13.775, -21.05)
+shape = SubResource("RectangleShape2D_a7uqp")
+disabled = true
+
+[node name="Guns" type="Node2D" parent="."]
+position = Vector2(35, 0)
+
+[node name="1st" type="Node2D" parent="Guns"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sk278")
+}
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

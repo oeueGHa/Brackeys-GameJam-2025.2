@@ -1,0 +1,161 @@
+[gd_scene load_steps=10 format=3 uid="uid://bd08rc6esoq21"]
+
+[ext_resource type="Script" uid="uid://wj43xsty3p4p" path="res://scripts/enemies_staff/enemy_script.gd" id="1_or1vi"]
+[ext_resource type="Texture2D" uid="uid://neu2uj13f1a7" path="res://assets/enemies/Dough Kneeder.png" id="2_phkkn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fhrl"]
+atlas = ExtResource("2_phkkn")
+region = Rect2(0, 0, 267, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiutu"]
+atlas = ExtResource("2_phkkn")
+region = Rect2(273, 0, 267, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8315m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fhrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiutu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_phkkn"]
+size = Vector2(96, 96)
+
+[sub_resource type="Animation" id="Animation_phkkn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_or1vi"]
+resource_name = "fade_on"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8fhrl"]
+_data = {
+&"RESET": SubResource("Animation_phkkn"),
+&"fade_on": SubResource("Animation_or1vi")
+}
+
+[node name="Dough kneader" type="Area2D"]
+z_index = 5
+rotation = -1.5708
+collision_layer = 0
+collision_mask = 20
+script = ExtResource("1_or1vi")
+type = 3
+hit_points = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 2
+position = Vector2(-20, 5.99993)
+rotation = -1.5708
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_8315m")
+frame_progress = 0.945988
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_phkkn")
+disabled = true
+
+[node name="Guns" type="Node2D" parent="."]
+position = Vector2(35, 0)
+
+[node name="1st" type="Node2D" parent="Guns"]
+position = Vector2(-123, 55.9997)
+rotation = -2.35619
+
+[node name="2nd" type="Node2D" parent="Guns"]
+position = Vector2(-126, -56.0003)
+rotation = 2.35619
+
+[node name="3rd" type="Node2D" parent="Guns"]
+position = Vector2(17.0003, -78.9998)
+rotation = -1.0472
+
+[node name="4th" type="Node2D" parent="Guns"]
+position = Vector2(30.9998, 60.0002)
+rotation = 1.0472
+
+[node name="5th" type="Node2D" parent="Guns"]
+position = Vector2(-133, 9.99965)
+
+[node name="6th" type="Node2D" parent="Guns"]
+position = Vector2(-133, -24.0004)
+
+[node name="7th" type="Node2D" parent="Guns"]
+position = Vector2(-118, 63.9997)
+
+[node name="8th" type="Node2D" parent="Guns"]
+position = Vector2(-115, -61.0003)
+
+[node name="9th" type="Node2D" parent="Guns"]
+position = Vector2(35.0002, -55.9998)
+rotation = -1.0472
+
+[node name="10th" type="Node2D" parent="Guns"]
+position = Vector2(17.9997, 79.0002)
+rotation = 1.0472
+
+[node name="10th2" type="Node2D" parent="Guns"]
+position = Vector2(34, -1.99974)
+rotation = 1.0472
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_8fhrl")
+}
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

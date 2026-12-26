@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwm6to6j3ct33"]
+
+[ext_resource type="Script" uid="uid://b27duj31gmv2u" path="res://scripts/player/edok_trail.gd" id="1_ik6qk"]
+
+[node name="edok_trail" type="Area2D" groups=["biscuit_trail"]]
+script = ExtResource("1_ik6qk")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+build_mode = 1

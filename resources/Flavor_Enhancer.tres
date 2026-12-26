@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=3 format=3 uid="uid://dhbw7qw01c0f"]
+
+[ext_resource type="PackedScene" uid="uid://2qsd0ad1nxb2" path="res://scenes/enemies/flavor_enhancer.tscn" id="1_meoyr"]
+[ext_resource type="Script" uid="uid://dmf4ve0qt5b57" path="res://scripts/enemies_staff/Enemy.gd" id="1_poatb"]
+
+[resource]
+script = ExtResource("1_poatb")
+enemy_name = "Flavor Enhancer"
+enemy_type = 0
+enemy_scene = ExtResource("1_meoyr")
+metadata/_custom_type_script = "uid://dmf4ve0qt5b57"

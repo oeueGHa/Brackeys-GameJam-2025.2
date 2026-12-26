@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://omll1ewv7p8l"]
+
+[ext_resource type="Script" uid="uid://bs12ieqjh0ox3" path="res://globals/Sound_Manager.gd" id="1_gbdfy"]
+[ext_resource type="AudioStream" uid="uid://bdbaehm3xrdd6" path="res://assets/sounds/Menu Ambient.wav" id="2_s6peo"]
+[ext_resource type="AudioStream" uid="uid://cgtpo2hcsa1qf" path="res://assets/sounds/MainVer3.wav" id="2_tfwxo"]
+
+[node name="Sound Manager" type="Node"]
+script = ExtResource("1_gbdfy")
+
+[node name="Main" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_tfwxo")
+volume_db = -35.0
+bus = &"Music"
+
+[node name="Menu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_s6peo")
+volume_db = -20.0
+bus = &"Music"

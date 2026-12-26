@@ -1,0 +1,103 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnd508slufraf"]
+
+[ext_resource type="Script" uid="uid://dbuu304l8n051" path="res://scripts/UI/settings.gd" id="1_32w1k"]
+[ext_resource type="FontFile" uid="uid://dmpr8tjvayjv8" path="res://assets/Dualstrike-Regular.ttf" id="1_t8pki"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -35.0
+offset_right = -3.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_32w1k")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+show_behind_parent = true
+layout_mode = 0
+offset_top = 30.0
+offset_right = 976.0
+offset_bottom = 930.0
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -163.5
+offset_right = 54.0
+offset_bottom = 163.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 96
+alignment = 1
+
+[node name="Master" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_t8pki")
+theme_override_font_sizes/font_size = 32
+text = "Master"
+
+[node name="Master" type="HSlider" parent="VBoxContainer/Master"]
+layout_direction = 1
+layout_mode = 2
+offset_top = 93.0
+offset_right = 332.0
+offset_bottom = 109.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Music" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_t8pki")
+theme_override_font_sizes/font_size = 32
+text = "Music"
+
+[node name="Music" type="HSlider" parent="VBoxContainer/Music"]
+layout_mode = 2
+offset_left = 1.0
+offset_top = 87.5
+offset_right = 319.0
+offset_bottom = 103.5
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="SFX" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_t8pki")
+theme_override_font_sizes/font_size = 32
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="VBoxContainer/SFX"]
+layout_mode = 2
+offset_top = 93.0
+offset_right = 319.0
+offset_bottom = 109.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 823.0
+offset_right = 564.0
+offset_bottom = 897.0
+theme_override_fonts/font = ExtResource("1_t8pki")
+theme_override_font_sizes/font_size = 64
+text = "Back"
+
+[connection signal="value_changed" from="VBoxContainer/Master/Master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Music/Music" to="." method="_on_music_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/SFX/SFX" to="." method="_on_sfx_value_changed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

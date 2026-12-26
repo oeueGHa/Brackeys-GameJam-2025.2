@@ -1,0 +1,554 @@
+[gd_scene load_steps=27 format=3 uid="uid://ce0qems6a0fae"]
+
+[ext_resource type="PackedScene" uid="uid://e0nh77esrjik" path="res://scenes/enemies/guns/simple_bullet.tscn" id="1_fxu30"]
+[ext_resource type="Script" uid="uid://wj43xsty3p4p" path="res://scripts/enemies_staff/enemy_script.gd" id="1_pg06x"]
+[ext_resource type="Texture2D" uid="uid://buyfb0sc5vsio" path="res://assets/enemies/BOSS.png" id="2_slwj2"]
+[ext_resource type="Texture2D" uid="uid://de8kp6hvukacp" path="res://assets/environment/Ebanui Slychai.png" id="5_ibh5w"]
+[ext_resource type="AudioStream" uid="uid://catiwx8nouj26" path="res://assets/sounds/boss hereVer2.wav" id="5_sx5jw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4p4by"]
+atlas = ExtResource("2_slwj2")
+region = Rect2(0, 0, 258, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx5jw"]
+atlas = ExtResource("2_slwj2")
+region = Rect2(274, 0, 258, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibh5w"]
+atlas = ExtResource("2_slwj2")
+region = Rect2(548, 0, 258, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j10w"]
+atlas = ExtResource("2_slwj2")
+region = Rect2(822, 0, 258, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kl7qb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4p4by")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sx5jw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibh5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1j10w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fxu30"]
+size = Vector2(144, 144)
+
+[sub_resource type="Animation" id="Animation_k1qgv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4p4by"]
+resource_name = "fade_on"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pg06x"]
+resource_name = "ringing"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death_ring/simple_bullet:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -1000)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death_ring/simple_bullet2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(400, -950)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Death_ring/simple_bullet3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(750, -750)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Death_ring/simple_bullet4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(900, -450)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Death_ring/simple_bullet5:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1000, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Death_ring/simple_bullet6:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(900, 450)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Death_ring/simple_bullet7:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(750, 750)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Death_ring/simple_bullet8:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(400, 950)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Death_ring/simple_bullet9:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1000)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Death_ring/simple_bullet10:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-400, 950)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Death_ring/simple_bullet11:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-750, 750)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Death_ring/simple_bullet12:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-900, 450)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Death_ring/simple_bullet13:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1000, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Death_ring/simple_bullet14:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-900, -450)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Death_ring/simple_bullet15:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-750, -750)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Death_ring/simple_bullet16:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-400, -950)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Death_ring:rotation")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Death_ring:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4p4by"]
+_data = {
+&"RESET": SubResource("Animation_k1qgv"),
+&"fade_on": SubResource("Animation_4p4by"),
+&"ringing": SubResource("Animation_pg06x")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kl7qb"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(0, 0, 540, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1qgv"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(540, 0, 540, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3bt2w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kl7qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1qgv")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjoxi"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(0, 810, 540, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uakf3"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(0, 540, 540, 270)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1mtw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjoxi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uakf3")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlho8"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(540, 822, 540, 258)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm7uj"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(540, 548, 540, 258)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hurmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlho8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm7uj")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hukty"]
+atlas = ExtResource("5_ibh5w")
+region = Rect2(0, 274, 540, 258)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xc7d7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hukty")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Ebychui_Slychai" type="Area2D" groups=["Boss"]]
+z_index = 5
+script = ExtResource("1_pg06x")
+type = 4
+hit_points = 7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = -3.14159
+sprite_frames = SubResource("SpriteFrames_kl7qb")
+speed_scale = 0.35
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fxu30")
+
+[node name="Guns" type="Node2D" parent="."]
+position = Vector2(35, 0)
+
+[node name="1st" type="Node2D" parent="Guns"]
+position = Vector2(-114, 78)
+rotation = -2.35619
+
+[node name="2nd" type="Node2D" parent="Guns"]
+position = Vector2(-116, -78)
+rotation = 2.35619
+
+[node name="3rd" type="Node2D" parent="Guns"]
+position = Vector2(50, -77)
+rotation = -1.0472
+
+[node name="4th" type="Node2D" parent="Guns"]
+position = Vector2(47, 79)
+rotation = 1.0472
+
+[node name="5th" type="Node2D" parent="Guns"]
+position = Vector2(-35, 100)
+
+[node name="6th" type="Node2D" parent="Guns"]
+position = Vector2(-137, 0)
+
+[node name="7th" type="Node2D" parent="Guns"]
+position = Vector2(-35, -97)
+
+[node name="8th" type="Node2D" parent="Guns"]
+position = Vector2(74, -1)
+
+[node name="Death_ring" type="Node2D" parent="."]
+visible = false
+z_index = 5
+
+[node name="simple_bullet" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet2" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet3" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet4" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet5" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet6" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet7" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet8" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet9" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet10" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet11" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet12" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet13" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet14" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet15" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="simple_bullet16" parent="Death_ring" instance=ExtResource("1_fxu30")]
+script = null
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4p4by")
+}
+
+[node name="Surarounds" type="Node2D" parent="."]
+z_index = 99
+
+[node name="Surrounding1" type="AnimatedSprite2D" parent="Surarounds"]
+texture_filter = 2
+position = Vector2(35, 395)
+rotation = 2.95402
+scale = Vector2(1.40852, 1.21105)
+sprite_frames = SubResource("SpriteFrames_3bt2w")
+
+[node name="Surrounding2" type="AnimatedSprite2D" parent="Surarounds"]
+texture_filter = 2
+position = Vector2(-432, -133)
+rotation = 4.69691
+scale = Vector2(1.66668, 1.48854)
+sprite_frames = SubResource("SpriteFrames_y1mtw")
+frame_progress = 0.33923
+
+[node name="Surrounding3" type="AnimatedSprite2D" parent="Surarounds"]
+texture_filter = 2
+position = Vector2(501, -132)
+rotation = -1.5764
+scale = Vector2(1.5704, 1.6099)
+sprite_frames = SubResource("SpriteFrames_hurmb")
+
+[node name="Surrounding4" type="AnimatedSprite2D" parent="Surarounds"]
+texture_filter = 2
+position = Vector2(5, -396)
+rotation = -3.19013
+scale = Vector2(1.20018, 1.40361)
+sprite_frames = SubResource("SpriteFrames_xc7d7")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_sx5jw")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet2" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet3" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet4" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet5" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet6" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet7" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet8" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet9" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet10" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet11" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet12" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet13" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet14" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet15" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Death_ring/simple_bullet16" to="." method="_on_body_entered"]

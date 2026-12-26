@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=3 format=3 uid="uid://b7mmcdo27i2me"]
+
+[ext_resource type="PackedScene" uid="uid://bky0bf15gp6sk" path="res://scenes/enemies/streusel.tscn" id="1_5hjwr"]
+[ext_resource type="Script" uid="uid://dmf4ve0qt5b57" path="res://scripts/enemies_staff/Enemy.gd" id="1_atc71"]
+
+[resource]
+script = ExtResource("1_atc71")
+enemy_type = 1
+enemy_scene = ExtResource("1_5hjwr")
+metadata/_custom_type_script = "uid://dmf4ve0qt5b57"

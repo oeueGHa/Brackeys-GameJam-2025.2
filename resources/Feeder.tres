@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=3 format=3 uid="uid://dypqptcarb2kt"]
+
+[ext_resource type="Script" uid="uid://dmf4ve0qt5b57" path="res://scripts/enemies_staff/Enemy.gd" id="1_lvxka"]
+[ext_resource type="PackedScene" uid="uid://b3hkw1px0rn3" path="res://scenes/enemies/feeder.tscn" id="1_whfyn"]
+
+[resource]
+script = ExtResource("1_lvxka")
+enemy_type = 2
+enemy_scene = ExtResource("1_whfyn")
+metadata/_custom_type_script = "uid://dmf4ve0qt5b57"
