@@ -24,9 +24,9 @@
 - HP с фреймами неуязвимости, очки с комбо, таймер 180 сек
 - Меню, настройки, экран победы/поражения
 
-### Технологии
+### Движок
 
-Godot 4.6, GDScript.
+Godot 4.6
 
 ### Запуск
 
@@ -73,9 +73,9 @@ Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 - HP with invincibility frames; score zones with combo multiplier
 - Win: defeat the boss. Lose: timer hits zero or HP reaches zero
 
-### Technologies
+### Engine
 
-Godot 4.6 (GL Compatibility), GDScript (typed), autoload singletons.
+Godot 4.6
 
 ### Run
 
