@@ -36,7 +36,7 @@ Godot 4.6
 ### Структура проекта
 
 - `assets/` — спрайты и звук
-- `globals/` — сингルトны состояния и аудио
+- `globals/` — синглтоны
 - `scenes/` — меню, геймплей, UI, враги
 - `scripts/` — GDScript логика
 
@@ -65,7 +65,6 @@ Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 ### Features
 
 - Movement with three modes: normal, Focus (slow, precise), Boost (fast)
-- Hold an input to speed up game time (`time_scale`)
 - Player trail as a dynamic `CollisionPolygon2D` that damages enemies and carves terrain
 - Timed enemy waves (tutorial, 9 waves, boss wave)
 - HP with invincibility frames; score zones with combo multiplier
@@ -91,5 +90,3 @@ To run locally, clone the repo, open `project.godot` in Godot 4.6, and press Pla
 ### Credits
 
 Made for Brackeys Game Jam 2025.2. Font: `Dualstrike-Regular.ttf` (no documented author/license). No third-party asset attributions are documented.
-
-This README describes only what is present in the repository.
