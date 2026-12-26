@@ -40,9 +40,6 @@ Godot 4.6
 - `scenes/` — меню, геймплей, UI, враги
 - `scripts/` — GDScript логика
 
-### Авторы
-
-Игра сделана для Brackeys Game Jam 2025.2. Шрифт: `Dualstrike-Regular.ttf`. Сторонних атрибуций не документировано.
 
 ---
 
@@ -87,6 +84,3 @@ To run locally, clone the repo, open `project.godot` in Godot 4.6, and press Pla
 - `scenes/` — menu, gameplay, UI, enemies
 - `scripts/` — GDScript gameplay logic
 
-### Credits
-
-Made for Brackeys Game Jam 2025.2. Font: `Dualstrike-Regular.ttf` (no documented author/license). No third-party asset attributions are documented.
