@@ -1,13 +1,10 @@
-﻿[English version](#english-version)
+﻿[English](#english-version)
 
-## Eat Biscuit Up (RU)
+## Eat Biscuit Up
 
-Короткая аркада на Godot 4.6, созданная для **Brackeys Game Jam 2025.2**. Пилот движется вверх по скроллирующей бисквитной местности, оставляя след, который «съедает» terrain, и уворачивается от волн врагов. Цель — победить босса за 180 секунд, не потеряв все HP.
-### Геймплей
+Короткая аркада на Godot 4.6, созданная для **Brackeys Game Jam 2025.2**.
 
 ![Gameplay GIF](assets/gameplay.gif)
-
-*Замените на свою гифку (вертикальный формат).*
 
 
 
@@ -31,7 +28,7 @@
 
 ### Технологии
 
-Godot 4.6 (GL Compatibility), GDScript (типизированный), автозагрузки (singletons).
+Godot 4.6, GDScript.
 
 ### Запуск
 
@@ -63,11 +60,9 @@ Godot 4.6 (GL Compatibility), GDScript (типизированный), авто�
 
 # Eat Biscuit Up
 
-Short score-based arcade game made for the **Brackeys Game Jam 2025.2**. Built with **Godot 4.6** (GL Compatibility) in GDScript.
+Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 
-Pilot an eater moving upward through a scrolling biscuit terrain, carving the ground as you go, while dodging waves of enemies and projectiles. Defeat the boss before the 180-second timer runs out — lose all your HP, and the run ends.
-
-**Genre:** Arcade / avoidance, vertical-scrolling, terrain-carving mechanic.
+![Gameplay GIF](assets/gameplay.gif)
 
 **Core mechanics:**
 
