@@ -1,6 +1,6 @@
 ﻿[English](#english-version)
 
-## Eat Biscuit Up
+## Eat Biscuits Up
 
 Короткая аркада на Godot 4.6, созданная для **Brackeys Game Jam 2025.2**.
 
@@ -49,7 +49,7 @@ Godot 4.6
 
 ## English version
 
-## Eat Biscuit Up
+## Eat Biscuits Up
 
 Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 
