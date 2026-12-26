@@ -4,9 +4,7 @@
 
 Короткая аркада на Godot 4.6, созданная для **Brackeys Game Jam 2025.2**.
 
-![Gameplay GIF](Recording 2026-12-26 082358.gif)
-
-
+![Gameplay GIF](gameplay.gif)
 
 ### Управление
 
@@ -49,31 +47,15 @@ Godot 4.6, GDScript.
 
 ---
 
-### Gameplay
-
-![Gameplay GIF](assets/gameplay.gif)
-
-*Replace with your GIF (vertical format).*
-
-
 ## English version
 
-# Eat Biscuit Up
+## Eat Biscuit Up
 
 Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 
-![Gameplay GIF](assets/gameplay.gif)
+![Gameplay GIF](gameplay.gif)
 
-**Core mechanics:**
-
-- Movement with three modes: normal, Focus (slow, precise), Boost (fast)
-- Hold an input to speed up game time (`time_scale`)
-- Player trail as a dynamic `CollisionPolygon2D` that damages enemies and carves terrain
-- Timed enemy waves (tutorial, 9 waves, boss wave)
-- HP with invincibility frames; score zones with combo multiplier
-- Win: defeat the boss. Lose: timer hits zero or HP reaches zero
-
-**Controls**
+### Controls
 
 | Action | Keys |
 |---|---|
@@ -82,22 +64,33 @@ Short score-based arcade game made for the **Brackeys Game Jam 2025.2**.
 | Boost | Z or K |
 | Speed up time (hold) | `ui_accept` |
 
-**Technologies:** Godot 4.6 (GL Compatibility), GDScript (typed), autoload singletons.
+### Features
 
-**How to Run / Play**
+- Movement with three modes: normal, Focus (slow, precise), Boost (fast)
+- Hold an input to speed up game time (`time_scale`)
+- Player trail as a dynamic `CollisionPolygon2D` that damages enemies and carves terrain
+- Timed enemy waves (tutorial, 9 waves, boss wave)
+- HP with invincibility frames; score zones with combo multiplier
+- Win: defeat the boss. Lose: timer hits zero or HP reaches zero
+
+### Technologies
+
+Godot 4.6 (GL Compatibility), GDScript (typed), autoload singletons.
+
+### Run
 
 Play online on itch.io: https://queeflex.itch.io/eat-biscuit-up
 
 To run locally, clone the repo, open `project.godot` in Godot 4.6, and press Play (main scene: `res://scenes/menu.tscn`).
 
-**Project Structure**
+### Project Structure
 
 - `assets/` — sprites and audio
 - `globals/` — autoload singletons (`GameManager`, `Stats`, `SoundManager`, `Type`, `Utils`, `CoordsDataBase`)
 - `scenes/` — menu, gameplay, UI, enemies
 - `scripts/` — GDScript gameplay logic
 
-**Credits**
+### Credits
 
 Made for Brackeys Game Jam 2025.2. Font: `Dualstrike-Regular.ttf` (no documented author/license). No third-party asset attributions are documented.
 
